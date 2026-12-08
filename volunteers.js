@@ -1,8 +1,5 @@
-// volunteers.js: shows the list, with search, filters, status change and remove
-
 const list = document.getElementById("list");
 
-// Builds the list on the page. It runs again after every change.
 function showList() {
   const search = document.getElementById("search").value.toLowerCase();
   const eventFilter = document.getElementById("eventFilter").value;
@@ -14,12 +11,10 @@ function showList() {
   for (let i = 0; i < volunteers.length; i++) {
     const v = volunteers[i];
 
-    // "continue" skips this volunteer if they don't match the search or filters
     if (!v.name.toLowerCase().includes(search)) { continue; }
     if (eventFilter !== "All" && v.event !== eventFilter) { continue; }
     if (statusFilter !== "All" && v.status !== statusFilter) { continue; }
 
-    // Add one row for this volunteer
     list.innerHTML += `
       <div class="row">
         <div>
@@ -42,7 +37,6 @@ function showList() {
     "Showing " + shown + " of " + volunteers.length + " volunteers";
 }
 
-// Move a volunteer to the next status: Pending → Confirmed → Completed → Pending
 function nextStatus(i) {
   if (volunteers[i].status === "Pending") {
     volunteers[i].status = "Confirmed";
@@ -56,12 +50,10 @@ function nextStatus(i) {
   showList();
 }
 
-// Delete a volunteer (splice removes 1 item at position i)
 function removeVolunteer(i) {
   volunteers.splice(i, 1);
   save();
   showList();
 }
 
-// Show the list when the page opens
 showList();
